@@ -46,7 +46,7 @@
   border: .25cqw solid #d9c49a; border-radius: .9cqw; background: #f7efd8; color: #4a2c14;
   font: 700 1.45cqw 'Baloo 2', system-ui, sans-serif; line-height: 1.05; text-align: center; cursor: pointer;
 }
-.card img { flex: 1; min-height: 0; max-width: 64%; object-fit: contain; image-rendering: pixelated; }
+.card img { flex: 1; min-height: 0; max-width: 68%; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 .16cqw .22cqw rgba(58, 34, 16, .2)); }
 .card.on { background: #fbe9a8; border-color: #e0a32e; }
 .card em { font-style: normal; display: flex; align-items: center; justify-content: center; gap: .5cqw; width: 90%; padding: .2cqw 0; border-radius: .8cqw; background: #5f8a3c; color: #fff; font-size: 1.7cqw; }
 .card em b { display: grid; place-items: center; width: 1.9cqw; height: 1.9cqw; border-radius: 50%; background: #e8b73a; color: #6a4a10; font-size: 1.3cqw; }
@@ -56,7 +56,7 @@
   display: flex; flex-direction: column; align-items: center; gap: .4cqw;
   text-align: center; color: #4a2c14; font-family: 'Baloo 2', system-ui, sans-serif; overflow: auto;
 }
-#sDet img { height: 7.5cqw; max-width: 70%; object-fit: contain; image-rendering: pixelated; flex: none; }
+#sDet img { height: 7.8cqw; max-width: 74%; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 .2cqw .28cqw rgba(58, 34, 16, .22)); flex: none; }
 #sDet h3 { margin: 0; font-size: 2.1cqw; line-height: 1.05; }
 #sDet small { font-size: 1.45cqw; color: #6b7a3a; font-weight: 700; }
 #sDet p { margin: 0; font-size: 1.45cqw; line-height: 1.15; }
@@ -89,7 +89,7 @@
 .bt.on { background: #5f8a3c; border-color: #3d6128; color: #fff; }
 #bGrid { left: 33.7%; top: 10.4%; width: 60.3%; height: 79.2%; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); pointer-events: auto; }
 .bc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; background: none; border: 0; padding: 0 0 2.2%; cursor: pointer; min-height: 0; }
-.bc img { flex: 1; min-height: 0; max-width: 70%; object-fit: contain; image-rendering: pixelated; margin-bottom: 1cqw; }
+.bc img { flex: 1; min-height: 0; max-width: 72%; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 .22cqw .3cqw rgba(58, 34, 16, .2)); margin-bottom: 1cqw; }
 .bc.on img { filter: drop-shadow(0 0 1cqw #ffe08a); }
 .bc span { padding: .6cqw 2cqw; background: #f3e6c8; border: .4cqw solid #c9ab7a; border-radius: 1.6cqw; color: #4a2c14; font: 700 2.8cqw 'Baloo 2', system-ui, sans-serif; white-space: normal; max-width: 94%; text-align: center; line-height: 1.05; }
 #bPg { left: 60.3%; top: 92.2%; width: 5.6%; height: 4.8%; display: flex; align-items: center; justify-content: center; background: #f7ecd8; color: #4a2c14; font: 700 3cqw 'Baloo 2', system-ui, sans-serif; line-height: 1; }
@@ -99,7 +99,7 @@
   background: #fbf4e0; border: .8cqw solid #8a5a2c; border-radius: 2.5cqw; text-align: center; color: #4a2c14;
   font-family: 'Baloo 2', system-ui, sans-serif; pointer-events: auto; overflow: hidden;
 }
-#bPop img { height: 9cqw; object-fit: contain; image-rendering: pixelated; }
+#bPop img { height: 9.5cqw; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 .24cqw .34cqw rgba(58, 34, 16, .24)); }
 #bPop h3 { margin: 0; font-size: 4.2cqw; line-height: 1; }
 #bPop small { font-size: 2.8cqw; color: #6b7a3a; font-weight: 700; }
 #bPop p { margin: 0; font-size: 2.8cqw; line-height: 1.15; }
@@ -207,7 +207,7 @@
 .gpane b { color: #a8431f; }
 .gpane .tip { background: #fff3c8; border: .4cqw solid #e0b84a; border-radius: 1.6cqw; padding: 1.1cqw 1.6cqw; margin: 1.2cqw 0; }
 .ec { display: flex; gap: 2cqw; align-items: center; padding: 1.3cqw 1.6cqw; margin-bottom: 1.4cqw; background: #f6ebcf; border: .4cqw solid #c9ab7a; border-radius: 2cqw; }
-.ec > img { width: 10cqw; height: 10cqw; flex: none; object-fit: contain; image-rendering: pixelated; }
+.ec > img { width: 10cqw; height: 10cqw; flex: none; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 .2cqw .28cqw rgba(58, 34, 16, .2)); }
 .ec > div { flex: 1; min-width: 0; }
 .ec h4 { margin: 0 0 .4cqw; font-size: 3.2cqw; }
 .ec p { font-size: 2.35cqw; margin: 0 0 .5cqw; }
