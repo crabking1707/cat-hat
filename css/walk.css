@@ -374,17 +374,17 @@
   pointer-events: none;
 }
 .wlg { display: grid; grid-template-columns: 1fr 1fr; gap: .32cqw .75cqw; }
-.wh { font-size: 1.15cqw; color: #ffe27a; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wc { display: flex; align-items: center; gap: .42cqw; height: 2.1cqw; min-width: 0; }
-.wc > img, .wc > .wi-em { flex: none; width: 2.05cqw; height: 2.05cqw; object-fit: contain; display: grid; place-items: center; font-size: 1.45cqw; line-height: 1; }
-.wc .tr { flex: 1; height: 1.55cqw; background: #120b06; border: .18cqw solid #6e4524; border-radius: .4cqw; overflow: hidden; box-sizing: border-box; position: relative; min-width: 0; }
-.wc .tr i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #5fb04a; transition: width .3s; }
-.wc .tr i.c { background: #f0a23a; }
-.wc .tr i.h { background: #ffcf3a; }
-.wc .tr i.k { background: #ee4b64; }
-.wc .tr i.p { background: #b878f0; }
-.wc .tr i.lo { background: #d6403f; }
-.wc .tr b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.02cqw; color: #fff; text-shadow: 0 .1cqw #000, .1cqw 0 #000; font-weight: 700; }
+#wlk .wh { font-size: 1.15cqw; color: #ffe27a; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wlk .wc { display: flex; align-items: center; gap: .42cqw; height: 2.1cqw; min-width: 0; }
+#wlk .wc > img, #wlk .wc > .wi-em { flex: none; width: 2.05cqw; height: 2.05cqw; object-fit: contain; display: grid; place-items: center; font-size: 1.45cqw; line-height: 1; }
+#wlk .wc .tr { flex: 1; height: 1.55cqw; background: #120b06; border: .18cqw solid #6e4524; border-radius: .4cqw; overflow: hidden; box-sizing: border-box; position: relative; min-width: 0; }
+#wlk .wc .tr i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #5fb04a; transition: width .3s; }
+#wlk .wc .tr i.c { background: #f0a23a; }
+#wlk .wc .tr i.h { background: #ffcf3a; }
+#wlk .wc .tr i.k { background: #ee4b64; }
+#wlk .wc .tr i.p { background: #b878f0; }
+#wlk .wc .tr i.lo { background: #d6403f; }
+#wlk .wc .tr b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.02cqw; color: #fff; text-shadow: 0 .1cqw #000, .1cqw 0 #000; font-weight: 700; }
 #wlWea { font-size: 1.18cqw; white-space: nowrap; color: #ffefb8; }
 #wlWea span { overflow: hidden; text-overflow: ellipsis; }
 

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
   <title>Cat Hat</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Barlow+Condensed:wght@700&family=Share+Tech+Mono&display=swap">
-  <link rel="stylesheet" href="css/core.css?v=8">
-  <link rel="stylesheet" href="css/panels.css?v=8">
-  <link rel="stylesheet" href="css/walk.css?v=8">
+  <link rel="stylesheet" href="css/core.css?v=9">
+  <link rel="stylesheet" href="css/panels.css?v=9">
+  <link rel="stylesheet" href="css/walk.css?v=9">
 </head>
 <body>
 <div id="app"><div id="stage">
@@ -81,10 +82,10 @@
     <!-- Bottom-Right Quick Snacks, Dog Whistle, Sprint & Context Action -->
     <div id="wlBags">
       <button class="pb" id="wlWhistle" type="button" title="Thổi còi xua chó dữ" hidden>
-        <img src="assets/items/i_whistle.webp?v=8" alt="Còi"><span class="sub-lbl" id="wlWhCnt">x1</span>
+        <img src="assets/items/i_whistle.webp?v=9" alt="Còi"><span class="sub-lbl" id="wlWhCnt">x1</span>
       </button>
-      <button class="pb" id="wlB1" type="button" title="Túi đồ của bạn"><img id="wlB1i" src="assets/items/i_apple.webp?v=8" alt="Ăn"></button>
-      <button class="pb" id="wlB2" type="button" title="Túi đồ cho mèo"><img id="wlB2i" src="assets/items/i_fish.webp?v=8" alt="Mèo ăn"></button>
+      <button class="pb" id="wlB1" type="button" title="Túi đồ của bạn"><img id="wlB1i" src="assets/items/i_apple.webp?v=9" alt="Ăn"></button>
+      <button class="pb" id="wlB2" type="button" title="Túi đồ cho mèo"><img id="wlB2i" src="assets/items/i_fish.webp?v=9" alt="Mèo ăn"></button>
     </div>
 
     <div id="wlRightBar">
@@ -115,7 +116,7 @@
     <button class="hit" id="catHit" aria-label="Mèo"></button>
     <button class="hit" id="sleep" aria-label="Ngủ" style="left:79.3%;top:82%;width:7.7%;height:13.7%"></button>
     <img id="walkImg" src="assets/ui/walk_icon.webp" alt="">
-    <div id="walkLock">🔒</div>
+    <img id="walkLock" src="assets/ui/walk_lock.webp?v=9" alt="">
     <button class="hit" id="walk" aria-label="Đi dạo" style="left:69.8%;top:80.5%;width:9%;height:15.5%"></button>
     <img id="helpImg" src="assets/ui/help_icon.webp" alt="">
     <button class="hit" id="help" aria-label="Hướng dẫn"></button>
@@ -298,7 +299,7 @@
     </form>
   </div>
 
-  <div id="intro" hidden><img id="iImg" alt=""><div id="iT"></div><b id="iN" hidden>▼</b></div>
+  <div id="intro" hidden><img id="iImg" alt=""><div id="iT"></div><b id="iNext" hidden>▼</b></div>
   <div id="end" hidden><video id="ev" playsinline></video><div id="eT" hidden></div></div>
   <video id="tr" muted playsinline></video>
 </div></div>
@@ -308,18 +309,18 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="js/assets.js?v=8"></script>
-<script src="js/state.js?v=8"></script>
-<script src="js/items.js?v=8"></script>
-<script src="js/home.js?v=8"></script>
-<script src="js/social.js?v=8"></script>
-<script src="js/events.js?v=8"></script>
-<script src="js/walk/walk-masks.js?v=8"></script>
-<script src="js/walk/walk-data.js?v=8"></script>
-<script src="js/walk/walk-npcs.js?v=8"></script>
-<script src="js/walk/walk-fx.js?v=8"></script>
-<script src="js/walk/walk-minigames.js?v=8"></script>
-<script src="js/walk/walk-engine.js?v=8"></script>
+<script src="js/assets.js?v=9"></script>
+<script src="js/state.js?v=9"></script>
+<script src="js/items.js?v=9"></script>
+<script src="js/home.js?v=9"></script>
+<script src="js/social.js?v=9"></script>
+<script src="js/events.js?v=9"></script>
+<script src="js/walk/walk-masks.js?v=9"></script>
+<script src="js/walk/walk-data.js?v=9"></script>
+<script src="js/walk/walk-npcs.js?v=9"></script>
+<script src="js/walk/walk-fx.js?v=9"></script>
+<script src="js/walk/walk-minigames.js?v=9"></script>
+<script src="js/walk/walk-engine.js?v=9"></script>
 <script>
   initHome();
   initSocial();

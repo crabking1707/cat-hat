@@ -223,6 +223,7 @@ function mode(m, msg) {
   $('aT').textContent = M_AUTH[m][0]; $('aB').textContent = M_AUTH[m][1];
   $('aE').textContent = msg || ''; $('aI').textContent = '';
   $('gd').hidden = m !== 'reg';
+  document.querySelectorAll('#gd button').forEach(x => x.classList.toggle('on', x.dataset.g === gender));
   $('lk1').hidden = $('lk2').hidden = m !== 'login';
   $('lk3').hidden = m === 'login';
   $('iP').autocomplete = m === 'reg' ? 'new-password' : 'current-password';
@@ -296,11 +297,11 @@ function iShow() {
   IS.t = s[1].replace(/\{n\}/g, (rec && rec.cat) || 'mèo');
   IS.k = 0; $('iT').textContent = '';
   $('iT').style.color = { n: '#ffdc9a', m: '#fff', c: '#a9d6ff' }[s[0]];
-  $('iN').hidden = true;
+  $('iNext').hidden = true;
   clearInterval(IS.h);
   IS.h = setInterval(() => {
     IS.k++; $('iT').textContent = IS.t.slice(0, IS.k);
-    if (IS.k >= IS.t.length) { clearInterval(IS.h); $('iN').hidden = false; }
+    if (IS.k >= IS.t.length) { clearInterval(IS.h); $('iNext').hidden = false; }
   }, 28);
 }
 function startIntro() { introNext = false; state = 'intro'; v.pause(); IS = { i: 0, k: 0, t: '', h: 0 }; $('intro').hidden = false; iShow(); }
@@ -564,7 +565,7 @@ function initHome() {
 
   $('intro').onclick = () => {
     if (!IS) return;
-    if (IS.k < IS.t.length) { clearInterval(IS.h); IS.k = IS.t.length; $('iT').textContent = IS.t; $('iN').hidden = false; }
+    if (IS.k < IS.t.length) { clearInterval(IS.h); IS.k = IS.t.length; $('iT').textContent = IS.t; $('iNext').hidden = false; }
     else { IS.i++; iShow(); }
   };
 

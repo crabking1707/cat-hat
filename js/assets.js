@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 
 const vid = k => `assets/video/${k}.mp4`;
 const mus = k => `assets/audio/${k === 'mus_shop' ? 'mus_menu' : k}.m4a`;
-const ic  = k => `assets/items/${k}.webp?v=8`;
+const ic  = k => `assets/items/${k}.webp?v=9`;
 const ui  = k => `assets/ui/${k}.webp`;
 const spr = k => `assets/walk/sprites/${k}.webp`;
 const mapUrl = (area, season) => `assets/walk/maps/${area}_${season}.webp`;
