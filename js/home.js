@@ -379,6 +379,7 @@ function slr() {
 
 // Bind Home UI Events
 function initHome() {
+  document.querySelectorAll('.pnl').forEach(fixScroll);
   $('rM').value = vm; $('rS').value = vs; applyVol();
   $('rM').oninput = e => { vm = +e.target.value; applyVol(); };
   $('rS').oninput = e => { vs = +e.target.value; applyVol(); };

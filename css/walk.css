@@ -668,12 +668,17 @@ body.in-walk #toast {
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .wlp {
   width: min(76cqw, 94%);
   max-height: 90%;
+  overflow-x: hidden;
   overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   font-size: 1.85cqw;
   border-radius: 1.2cqw;
   padding: 2cqw 2.4cqw;
@@ -684,6 +689,11 @@ body.in-walk #toast {
 .wlp .pb { font-size: max(13px, 1.85cqw); padding: .65cqw 1.7cqw; border-radius: .65cqw; touch-action: manipulation; user-select: none; }
 .wlp .row2 { display: flex; gap: .9cqw; justify-content: center; flex-wrap: wrap; }
 .wlp .pb:disabled { filter: grayscale(.7); opacity: .7; cursor: default; }
+.wlp.wlp-pre { width: min(64cqw, 90%); padding: 1.5cqw 2cqw; gap: .85cqw; }
+.wlp.wlp-pre h2 { font-size: 2.35cqw; line-height: 1.1; }
+.wlp.wlp-pre .wlp-sub { font-size: 1.5cqw; line-height: 1.2; }
+.wlp.wlp-pre .wlp-info { font-size: 1.45cqw; line-height: 1.3; text-align: center; background: #f4ead0; padding: .65cqw 1.1cqw; border-radius: .75cqw; border: .2cqw solid #cdb78a; }
+.wlp.wlp-pre .pb { font-size: 1.6cqw; padding: .55cqw 1.35cqw; }
 
 .wlp .meter { height: 2.1cqw; background: #120b06; border: .24cqw solid #6e4524; border-radius: .5cqw; overflow: hidden; position: relative; }
 .wlp .meter i { position: absolute; left: 0; top: 0; bottom: 0; background: #ee4b64; transition: width .3s; }
@@ -743,7 +753,11 @@ body.in-walk #toast {
   grid-template-columns: repeat(2, 1fr);
   gap: .75cqw;
   max-height: 36cqw;
+  overflow-x: hidden;
   overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: .3cqw;
 }
 .wlp .lst { display: flex; flex-direction: column; gap: .65cqw; }

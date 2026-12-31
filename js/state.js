@@ -78,6 +78,38 @@ const toast = m => {
   clearTimeout(toast.t);
   toast.t = setTimeout(() => e.hidden = true, 2200);
 };
+// Touch scroll fallback for iOS Safari inside container-query elements
+function fixScroll(el) {
+  if (!el || el._fx) return;
+  el._fx = 1;
+  let y0 = 0, s0 = 0, man = false, checked = false;
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    y0 = e.touches[0].clientY;
+    s0 = el.scrollTop;
+    man = false;
+    checked = false;
+  }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (e.touches.length !== 1) return;
+    const d = y0 - e.touches[0].clientY;
+    if (Math.abs(d) < 6) return;
+    if (man) { el.scrollTop = s0 + d; return; }
+    if (!checked) {
+      checked = true;
+      const maxS = el.scrollHeight - el.clientHeight;
+      const canDir = maxS > 1 && ((d > 0 && s0 < maxS - 1) || (d < 0 && s0 > 1));
+      if (canDir) {
+        requestAnimationFrame(() => {
+          if (Math.abs(el.scrollTop - s0) < 1) {
+            man = true;
+            el.scrollTop = s0 + d;
+          }
+        });
+      }
+    }
+  }, { passive: true });
+}
 
 // Audio / Video Setup
 const DAY = ['sang1', 'sang2', 'sang3'], NIGHT = ['toi1', 'toi2', 'toi3'], G = ['mus_g1', 'mus_g2', 'mus_g3'];

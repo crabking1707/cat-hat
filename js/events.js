@@ -162,6 +162,8 @@ function evRender() {
 function openEv() { if (busy || visiting || state !== 'game') return; evT = 0; evRender(); $('evp').hidden = false; evBadge(); }
 
 function initEvents() {
+  fixScroll($('hgC'));
+  fixScroll($('evC'));
   $('help').onclick = openGd;
   $('hgTabs').onclick = e => { const b = e.target.closest('.bt'); if (b) { gdI = +b.dataset.i; gdRender(); } };
   $('hgX').onclick = () => $('hg').hidden = true;

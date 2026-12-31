@@ -54,6 +54,7 @@ function panel(html, handlers) {
   clearMgTimers();
   p.innerHTML = html;
   p.hidden = false;
+  p.querySelectorAll('.wlp, .wl-shop-grid').forEach(fixScroll);
   if (WK) {
     WK.modal = true;
     WK.h = handlers || {};
@@ -260,32 +261,30 @@ function wPre() {
     : cF < 10 ? `${esc(wnm())} đang đói (dưới 10 độ no), hãy cho mèo ăn trước nhé!` : '';
   const eq = st.eq || '';
   const gearNotes = [];
-  if (eq.includes('s')) gearNotes.push('🧣 Khăn len (Chống lạnh)');
-  if (eq.includes('y')) gearNotes.push('🧥 Áo mưa (Chống mưa)');
-  if (eq.includes('w')) gearNotes.push('👒 Mũ cói (Chống nắng)');
-  if (eq.includes('p')) gearNotes.push('🎀 Nơ hồng (+15% thưởng)');
-  if (eq.includes('c')) gearNotes.push('🦇 Áo choàng (Giữ ấm)');
-  if (eq.includes('h')) gearNotes.push('😇 Vòng thiên thần (+Thiện cảm)');
+  if (eq.includes('s')) gearNotes.push('🧣 Khăn len');
+  if (eq.includes('y')) gearNotes.push('🧥 Áo mưa');
+  if (eq.includes('w')) gearNotes.push('👒 Mũ cói');
+  if (eq.includes('p')) gearNotes.push('🎀 Nơ hồng');
+  if (eq.includes('c')) gearNotes.push('🦇 Áo choàng');
+  if (eq.includes('h')) gearNotes.push('😇 Vòng thiên thần');
 
-  panel(`<div class="pnl wlp">
-    <h2>🐾 Đi dạo Thế giới mở cùng ${esc(wnm())}</h2>
-    <p>${calLine()} · Đã chơi: <b>${dayCount()} ngày</b>${isSun() ? ' · 🎪 Chủ nhật giảm giá đồ ăn & dễ gặp Thương nhân!' : ''}</p>
+  panel(`<div class="pnl wlp wlp-pre">
+    <h2>🐾 Đi dạo cùng ${esc(wnm())}</h2>
+    <p class="wlp-sub">${calLine()} · Lượt: <b>${Math.max(0, 3 - c)}/3</b>${isSun() ? ' · 🎪 Chợ Chủ nhật' : ''}</p>
     <div class="row2" style="flex-wrap:nowrap">
-      <div style="flex:1">${wBar('Bạn: no', hunger, mxF(), '#5fb04a')}</div>
-      <div style="flex:1">${wBar(esc(wnm()) + ': no', cF, 100, '#f0a23a')}</div>
-      <div style="flex:1">${wBar('Vui vẻ', cJ, 100, '#ee4b64')}</div>
+      <div style="flex:1">${wBar('Bạn', hunger, mxF(), '#5fb04a')}</div>
+      <div style="flex:1">${wBar(esc(wnm()), cF, 100, '#f0a23a')}</div>
+      <div style="flex:1">${wBar('Vui', cJ, 100, '#ee4b64')}</div>
     </div>
-    <p style="font-size:max(12px,1.55cqw);text-align:left;background:#f4ead0;padding:.8cqw 1.2cqw;border-radius:.8cqw;border:.2cqw solid #cdb78a">
-      • <b>Khởi hành tại Thành phố:</b> ghé <b>🏥 Phòng khám</b>, <b>👗 Cửa hàng quần áo</b> và <b>🛒 Siêu thị mini</b> khi đứng trước cửa.<br>
-      • <b>8 Khu vực nối liền nhau:</b> kéo Joystick 360° / phím <b>WASD · Mũi tên</b> / chạm đường đi. Qua khu vực mới tốn <b>−6 độ no</b>.<br>
-      • <b>Gặp gỡ & Tương tác:</b> 15+ NPC có mini-game & quà riêng, cư dân dạo phố, mèo hoang, điểm tương tác bản đồ & cẩn thận chó dữ!<br>
-      • Trang bị mèo: <b>${gearNotes.length ? gearNotes.join(' · ') : 'Chưa mặc phụ kiện (có thể ghé Cửa hàng quần áo)'}</b> · Lượt hôm nay: <b>${Math.max(0, 3 - c)}/3</b>
+    <p class="wlp-info">
+      Trang bị: <b>${gearNotes.length ? gearNotes.join(' · ') : 'Chưa mặc'}</b><br>
+      Xuất phát tại <b>Thành phố</b> · Đổi khu vực tốn <b>−6 độ no</b>
     </p>
     ${why ? `<p class="err">${why}</p>` : ''}
     <div class="row2">
-      <button class="pb" data-a="go"${ok ? '' : ' disabled'}>🏙️ Xuất phát tại Thành phố</button>
+      <button class="pb" data-a="go"${ok ? '' : ' disabled'}>🏙️ Xuất phát</button>
       <button class="pb alt" data-a="b1">🍎 Bạn ăn</button>
-      <button class="pb alt" data-a="b2">🐟 Cho mèo ăn</button>
+      <button class="pb alt" data-a="b2">🐟 Mèo ăn</button>
       <button class="pb alt" data-a="no">Thôi</button>
     </div></div>`, {
     go: startWalk,
@@ -314,7 +313,7 @@ function startWalk() {
   evWalkBonus();
   save();
   titleBanner('🏙️ Thành phố', `${SEAS_ICON[season()]} ${SEAS[season()]} · ${WEA[WK.wea].n}`);
-  tip('Kéo joystick 360° hoặc WASD để đi · Đứng trước cửa 3 tòa nhà để Đi vào!', 5500);
+  tip('Joystick / WASD để đi · Đứng trước cửa để vào quán', 4500);
 }
 
 // Clear current world entities & rebuild for outdoor area or building interior

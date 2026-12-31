@@ -147,6 +147,8 @@ function renderShop() {
   if (s.one) qty = 1;
   const c = price(s) * qty, own = s.one && inv[s.id], b = $('sBuy');
   $('sDet').innerHTML = `<img src="${ic(s.img)}" alt=""><h3>${s.n}</h3><small>${s.tag}</small><p>${s.d}</p><ul>${s.e.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  $('sDet').scrollTop = 0;
+  fixScroll($('sDet'));
   $('qv').textContent = qty;
   b.disabled = !!own || money < c;
   b.innerHTML = own ? 'Đã sở hữu' : money < c ? `Không đủ tiền<small>$ ${c}</small>` : `Mua<small>$ ${c}</small>`;
@@ -198,6 +200,7 @@ function renderBag() {
     `${s.id === 'dumb' ? `<small>Độ bền còn ${st.dbl || 3}/3 · hôm nay ${st.dbD === dayCount() ? st.dbN || 0 : 0}/2 lần</small>` : ''}</div>` +
     `<div class="bpf">${u && food ? `<div class="bq"><button class="pb" id="bqm" type="button">−</button><b>${bq}</b><button class="pb" id="bqp" type="button">+</button></div>` : ''}` +
     `<button class="pb" id="bUse" type="button"${u ? '' : ' disabled'}>${u ? (s.id === 'leash' ? 'Đi dạo' : s.eqk && eqOn(s) ? 'Tháo ra' : 'Sử dụng') : note}</button></div>`;
+  fixScroll($('bPop').querySelector('.bpi'));
 }
 
 function useItem() {

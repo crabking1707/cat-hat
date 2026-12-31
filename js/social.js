@@ -121,17 +121,6 @@ const bub = m => {
   return `<div class="m${m.from === me ? ' me' : ''}"${m.from === me && m.id ? ` data-id="${m.id}"` : ''}>${c}</div>`;
 };
 
-function fixScroll(el) {
-  if (!el || el._fx) return;
-  el._fx = 1; let y0 = 0, s0 = 0, man = false;
-  el.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; s0 = el.scrollTop; man = false; }, { passive: true });
-  el.addEventListener('touchmove', e => {
-    const d = y0 - e.touches[0].clientY; if (Math.abs(d) < 8) return;
-    if (man) { el.scrollTop = s0 + d; return; }
-    requestAnimationFrame(() => { if (el.scrollTop === s0 && el.scrollHeight > el.clientHeight) man = true; });
-  }, { passive: true });
-}
-
 function chatSub(more) {
   chatUn && chatUn(); let first = true;
   chatUn = fs.collection('cathat_chats/' + pid(me, fCur.u) + '/msgs').orderBy('ts').limitToLast(chatLim).onSnapshot(s => {
